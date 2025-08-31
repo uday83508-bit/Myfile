@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fake News Generator 📰</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #fff;
+      margin-bottom: 25px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease-in-out;
+      z-index: 2;
+    }
+
+    .news-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      max-width: 600px;
+      width: 100%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: popIn 0.6s ease;
+      z-index: 2;
+      position: relative;
+    }
+
+    .news-box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+    }
+
+    .news-box h2 {
+      font-size: 1.6rem;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    button {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      border: none;
+      color: white;
+      padding: 14px 28px;
+      margin-top: 25px;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      z-index: 2;
+      position: relative;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .share-buttons {
+      margin-top: 25px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      z-index: 2;
+      position: relative;
+    }
+
+    .share-buttons a {
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: white;
+      transition: transform 0.2s;
+    }
+
+    .share-buttons a:hover { transform: scale(1.05); }
+
+    .whatsapp { background: #25D366; }
+    .twitter  { background: #1DA1F2; }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #fff;
+      opacity: 0.9;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* Floating cute items */
+    .floating {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.8;
+      animation: float 6s infinite ease-in-out;
+      z-index: 1;
+    }
+
+    .floating:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+    .floating:nth-child(2) { top: 50%; right: 15%; animation-delay: 2s; }
+    .floating:nth-child(3) { bottom: 15%; left: 20%; animation-delay: 4s; }
+    .floating:nth-child(4) { top: 10%; right: 25%; animation-delay: 1s; }
+    .floating:nth-child(5) { bottom: 10%; right: 10%; animation-delay: 3s; }
+
+    @keyframes float {
+      0%   { transform: translateY(0) translateX(0) rotate(0deg); }
+      25%  { transform: translateY(-20px) translateX(10px) rotate(10deg); }
+      50%  { transform: translateY(0) translateX(-10px) rotate(-10deg); }
+      75%  { transform: translateY(20px) translateX(10px) rotate(5deg); }
+      100% { transform: translateY(0) translateX(0) rotate(0deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      .news-box { padding: 20px; }
+      .news-box h2 { font-size: 1.3rem; }
+      button { font-size: 0.9rem; padding: 12px 22px; }
+      .share-buttons a { font-size: 0.85rem; padding: 8px 15px; }
+      .floating { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating cute emojis -->
+  <div class="floating">🌸</div>
+  <div class="floating">✨</div>
+  <div class="floating">😂</div>
+  <div class="floating">🔥</div>
+  <div class="floating">💖</div>
+
+  <h1>✨ funny Fake News Generator ✨</h1>
+
+  <div class="news-box">
+    <h2 id="news-text">{{ news }}</h2>
+  </div>
+
+  <form id="news-form" method="get" action="/">
+    <button type="submit">🔄 Generate Another News</button>
+  </form>
+
+  <!-- Share Buttons -->
+  <div class="share-buttons">
+    <a id="whatsapp-share" class="whatsapp" target="_blank">📲 Share on WhatsApp</a>
+    <a id="twitter-share" class="twitter" target="_blank">🐦 Share on Twitter</a>
+  </div>
+
+  <footer>
+    Made with ❤️ for fun
+  </footer>
+
+  <!-- Sound effect -->
+  <audio id="ding-sound" src="https://www.fesliyanstudios.com/play-mp3/4386" preload="auto"></audio>
+
+  <script>
+    const newsText = document.getElementById("news-text").innerText;
+
+    // WhatsApp link
+    document.getElementById("whatsapp-share").href =
+      "https://api.whatsapp.com/send?text=" + encodeURIComponent("📰 Fake News: " + newsText);
+
+    // Twitter link
+    document.getElementById("twitter-share").href =
+      "https://twitter.com/intent/tweet?text=" + encodeURIComponent("📰 Fake News: " + newsText);
+
+    // Play sound when generating news
+    const dingSound = document.getElementById("ding-sound");
+    document.getElementById("news-form").addEventListener("submit", () => {
+      dingSound.play();
+    });
+  </script>
+</body>
+</html>
